@@ -1,12 +1,9 @@
 # Blueprint Render — Agencia de Modelaje
-# Dashboard → Blueprints → New Blueprint Instance → este repo
-# Docs: https://render.com/docs/infrastructure-as-code
+# https://dashboard.render.com/blueprints/new
 
 databases:
   - name: agencia-db
     plan: free
-    databaseName: agencia_modelaje
-    user: agencia
 
 services:
   - type: web
@@ -15,9 +12,8 @@ services:
     plan: free
     region: oregon
     branch: main
-    rootDir: backend
-    dockerfilePath: ./Dockerfile
-    dockerContext: .
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
     healthCheckPath: /up
     envVars:
       - key: APP_NAME
@@ -27,7 +23,7 @@ services:
       - key: APP_DEBUG
         value: "false"
       - key: APP_KEY
-        value: base64:N6avn232jN3r0pV+g9zVISWq1CVeX+z403L3U7edi4Q=
+        value: "base64:N6avn232jN3r0pV+g9zVISWq1CVeX+z403L3U7edi4Q="
       - key: APP_URL
         value: https://agencia-api.onrender.com
       - key: LOG_CHANNEL
@@ -66,12 +62,10 @@ services:
   - type: web
     name: agencia-web
     runtime: static
-    plan: free
-    region: oregon
     branch: main
     rootDir: frontend
     buildCommand: npm ci && npm run build
-    staticPublishPath: dist
+    staticPublishPath: ./dist
     routes:
       - type: rewrite
         source: /*
