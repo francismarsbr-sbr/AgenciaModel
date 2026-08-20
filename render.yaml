@@ -1,0 +1,83 @@
+# Blueprint Render — Agencia de Modelaje
+# Dashboard → Blueprints → New Blueprint Instance → este repo
+# Docs: https://render.com/docs/infrastructure-as-code
+
+databases:
+  - name: agencia-db
+    plan: free
+    databaseName: agencia_modelaje
+    user: agencia
+
+services:
+  - type: web
+    name: agencia-api
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: Agencia Modelaje
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        value: base64:N6avn232jN3r0pV+g9zVISWq1CVeX+z403L3U7edi4Q=
+      - key: APP_URL
+        value: https://agencia-api.onrender.com
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        fromDatabase:
+          name: agencia-db
+          property: connectionString
+      - key: DATABASE_URL
+        fromDatabase:
+          name: agencia-db
+          property: connectionString
+      - key: DB_SSLMODE
+        value: require
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: BROADCAST_CONNECTION
+        value: log
+      - key: FRONTEND_URL
+        value: https://agencia-web.onrender.com
+      - key: SANCTUM_STATEFUL_DOMAINS
+        value: agencia-web.onrender.com
+      - key: AGENCY_COMMISSION_PERCENT
+        value: "10"
+      - key: ZELLE_ENABLED
+        value: "true"
+      - key: PAGO_MOVIL_ENABLED
+        value: "true"
+
+  - type: web
+    name: agencia-web
+    runtime: static
+    plan: free
+    region: oregon
+    branch: main
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        value: https://agencia-api.onrender.com/api/v1
+      - key: VITE_API_ORIGIN
+        value: https://agencia-api.onrender.com
