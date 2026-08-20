@@ -11,6 +11,7 @@ return [
     'allowed_origins_patterns' => [
         '#^https://.*\.up\.railway\.app$#',
         '#^https://.*\.railway\.app$#',
+        '#^https://.*\.onrender\.com$#',
     ],
     'allowed_headers' => ['*'],
     'exposed_headers' => [],

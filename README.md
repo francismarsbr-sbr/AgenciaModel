@@ -23,9 +23,10 @@ npm run dev
 
 Ver **[DOCUMENTACION.md](./DOCUMENTACION.md)** para la documentación completa.
 
-## Demo en Railway (para mostrar a tu jefe)
+## Demo en la nube (para mostrar a tu jefe)
 
-Sigue **[RAILWAY.md](./RAILWAY.md)**: deploy con PostgreSQL + API + frontend y URL pública para registro/pruebas.
+- **[RENDER.md](./RENDER.md)** — guía paso a paso en Render (recomendada)
+- **[RAILWAY.md](./RAILWAY.md)** — alternativa en Railway
 
 ## Credenciales demo
 
