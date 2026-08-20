@@ -1,0 +1,9 @@
+[build]
+builder = "NIXPACKS"
+buildCommand = "composer install --no-dev --optimize-autoloader && php artisan package:discover --ansi"
+
+[deploy]
+startCommand = "bash railway-start.sh"
+healthcheckPath = "/up"
+healthcheckTimeout = 100
+restartPolicyType = "ON_FAILURE"
