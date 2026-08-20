@@ -10,19 +10,21 @@ El archivo `render.yaml` ya configura Postgres + API + Frontend.
 
 ### Tú solo haces esto
 
-1. Entra a https://dashboard.render.com (login con GitHub)
-2. **Blueprints** → **New Blueprint Instance**  
-   https://dashboard.render.com/blueprints/new
-3. Elige el repo **AgenciaModel**
-4. Nombre: `agencia-modelaje`
-5. Si pide `APP_KEY`, pega el valor que te dé el asistente (o genera con `php artisan key:generate --show`)
-6. Pulsa **Apply**
+**Importante (plan free):** Render solo permite **1 base de datos gratuita**.  
+Si ya tienes una Postgres free, **no crees otra**. Usa esa y pega su URL.
+
+1. En Render → **Databases**: abre tu Postgres free → copia **External Database URL**  
+   (empieza por `postgresql://...`)
+2. Si el Blueprint anterior dejó servicios a medias (`agencia-api`, `agencia-web`), **bórralos** y vuelve a aplicar
+3. https://dashboard.render.com/blueprints/new → repo **AgenciaModel**
+4. Al aplicar, te pedirá `DB_URL` y `DATABASE_URL` → pega **la misma** URL de Postgres en ambas
+5. **Apply**
 
 Cuando termine:
 
-1. Servicio **agencia-api** → **Shell** → `php artisan db:seed --force`
+1. Servicio **agencia-api** → **Shell** → `php artisan migrate --force && php artisan db:seed --force`
 2. Abre **https://agencia-web.onrender.com**
-3. Login demo: `cliente@agencia.com` / `password123`
+3. Login: `cliente@agencia.com` / `password123`
 
 ### Link para tu jefe
 

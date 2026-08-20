@@ -1,9 +1,6 @@
 # Blueprint Render — Agencia de Modelaje
-# https://dashboard.render.com/blueprints/new
-
-databases:
-  - name: agencia-db
-    plan: free
+# Plan free: NO crea otra Postgres (solo 1 DB free).
+# Conecta la DB que ya tienes pegando DB_URL al aplicar.
 
 services:
   - type: web
@@ -31,13 +28,9 @@ services:
       - key: DB_CONNECTION
         value: pgsql
       - key: DB_URL
-        fromDatabase:
-          name: agencia-db
-          property: connectionString
+        sync: false
       - key: DATABASE_URL
-        fromDatabase:
-          name: agencia-db
-          property: connectionString
+        sync: false
       - key: DB_SSLMODE
         value: require
       - key: SESSION_DRIVER
@@ -64,8 +57,8 @@ services:
     runtime: static
     branch: main
     rootDir: frontend
-    buildCommand: npm ci && npm run build
-    staticPublishPath: ./dist
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
     routes:
       - type: rewrite
         source: /*
