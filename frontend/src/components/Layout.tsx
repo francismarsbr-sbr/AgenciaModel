@@ -23,10 +23,10 @@ export default function Layout() {
         </Link>
         <nav>
           <Link to="/">Inicio</Link>
-          <Link to="/modelos">Modelos</Link>
-          <Link to="/servicios">Servicios</Link>
           {user ? (
             <>
+              <Link to="/modelos">Modelos</Link>
+              <Link to="/servicios">Servicios</Link>
               {user.rol.slug === 'admin' && <Link to="/admin">Administración</Link>}
               <Link to="/dashboard">Mi cuenta</Link>
               {user.rol.slug !== 'admin' && <Link to="/wallet">Wallet</Link>}
